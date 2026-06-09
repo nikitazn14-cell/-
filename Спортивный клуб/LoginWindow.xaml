@@ -1,0 +1,50 @@
+﻿<Window x:Class="Спортивный_клуб.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Спортивный_клуб"
+        mc:Ignorable="d"
+        Title="Модуль управления членами клуба" Height="600" Width="1024" MinHeight="600" MinWidth="1024" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="6" Orientation="Horizontal"  HorizontalAlignment="Center">
+            <Button Content="Добавить" Click="Добавить" Height="50" Width="120" Padding="10" Margin="0,0,20,0"/>
+            <Button Content="Редактировать" Click="Редактировать" Height="50" Width="120" Padding="10" Margin="0,0,20,0"/>
+            <Button Content="Удалить" Click="Удалить" Height="50" Width="120" Padding="10" Margin="0,0,20,0"/>
+            <Button Content="Обновить" Click="Обновить" Height="50" Width="120" Padding="10" Margin="0,0,20,0"/>
+        </StackPanel>
+
+        <!--AutoGenerateColumns="False" Запрещает добовлять новые столбцы-->
+        <!--CanUserResizeColumns="False" нельзя менять ширину столбцов-->
+        <!--CanUserReorderColumns="False" запрет менять местами-->
+        <!--IsReadOnly="True" только чтение-->
+        <!--SelectionMode="Single" только один элемент-->
+        <DataGrid x:Name="MainDataGrid"
+          Grid.Row="1" Grid.ColumnSpan="6"
+          AutoGenerateColumns="False"
+          CanUserResizeColumns="False"  
+          CanUserReorderColumns="False"
+          IsReadOnly="True"
+          SelectionMode="Single"
+          Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="50"/>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding FIO}" Width="*"/>
+                <DataGridTextColumn Header="Дата Рождения" Binding="{Binding BirthDate}" Width="150"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="*"/>
+                <DataGridTextColumn Header="Дата абонемента" Binding="{Binding SubscriptionStart}" Width="150"/>
+                <DataGridTextColumn Header="Дата окончания абонемента" Binding="{Binding SubscriptionEnd}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+
+
+
+
+
+</Window>
